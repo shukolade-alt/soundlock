@@ -5,7 +5,7 @@
     python3 packaging/make_apt_repo.py                 # unsigned
     python3 packaging/make_apt_repo.py --sign KEYID    # signed with gpg
 
-Friends then add it with (unsigned variant):
+Users add it with (unsigned variant):
     echo "deb [trusted=yes] https://YOUR.HOST/PATH ./" | sudo tee /etc/apt/sources.list.d/soundlock.list
     sudo apt-get update && sudo apt-get install soundlock
 """
