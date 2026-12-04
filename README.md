@@ -21,7 +21,7 @@ away and brings it back up smoothly when the loud part is over.
 ### From your APT repo
 
 ```sh
-echo "deb [trusted=yes] https://YOUR-NAME.github.io/soundlock ./" | sudo tee /etc/apt/sources.list.d/soundlock.list
+echo "deb [trusted=yes] https://shukolade-alt.github.io/soundlock ./" | sudo tee /etc/apt/sources.list.d/soundlock.list
 sudo apt-get update
 sudo apt-get install soundlock
 ```
@@ -46,14 +46,18 @@ python3 packaging/build_deb.py        # -> dist/soundlock_<version>_all.deb
 python3 packaging/make_apt_repo.py    # -> repo/  (static APT repository)
 ```
 
-Set `MAINTAINER` in `packaging/build_deb.py` first. For a new release, bump
-`__version__` in `src/soundlock/__init__.py`, rebuild both, and upload `repo/` again.
+### Releasing an update
+
+1. Bump `__version__` in `src/soundlock/__init__.py`
+2. Commit and push to `main`
+3. `bash packaging/publish.sh`: rebuilds the .deb and the repo and pushes them to the
+   `gh-pages` branch. Friends get the update with `sudo apt upgrade`.
 
 ### Hosting the APT repo on GitHub Pages
 
 1. Create a public repo, e.g. `soundlock`, and push the contents of `repo/` to a
-   `gh-pages` branch (or to `docs/` and enable Pages for that folder).
-2. Friends use `https://YOUR-NAME.github.io/soundlock` in the line above.
+   `gh-pages` branch (this is already set up; see "Releasing an update" below).
+2. Friends use `https://shukolade-alt.github.io/soundlock` in the line above.
 
 `[trusted=yes]` skips signature checks. That's fine for friends, but anyone who can
 change your Pages site could push them a package. To sign instead:
@@ -66,8 +70,8 @@ python3 packaging/make_apt_repo.py --sign "SoundLock repo"
 and friends install the key instead of using `trusted=yes`:
 
 ```sh
-curl -fsSL https://YOUR-NAME.github.io/soundlock/soundlock.asc | sudo gpg --dearmor -o /usr/share/keyrings/soundlock.gpg
-echo "deb [signed-by=/usr/share/keyrings/soundlock.gpg] https://YOUR-NAME.github.io/soundlock ./" | sudo tee /etc/apt/sources.list.d/soundlock.list
+curl -fsSL https://shukolade-alt.github.io/soundlock/soundlock.asc | sudo gpg --dearmor -o /usr/share/keyrings/soundlock.gpg
+echo "deb [signed-by=/usr/share/keyrings/soundlock.gpg] https://shukolade-alt.github.io/soundlock ./" | sudo tee /etc/apt/sources.list.d/soundlock.list
 ```
 
 ## Run from source
