@@ -4,7 +4,11 @@
 # Run from Git Bash or Linux:  bash packaging/publish.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-PY=$(command -v python3 || command -v py)
+PY=""
+for c in python3 py python; do  # skip the Windows Store "python3" stub
+    if command -v "$c" >/dev/null && "$c" -c "import sys" >/dev/null 2>&1; then PY=$c; break; fi
+done
+[ -n "$PY" ] || { echo "Python 3 not found" >&2; exit 1; }
 
 "$PY" packaging/build_deb.py
 "$PY" packaging/make_apt_repo.py
@@ -18,7 +22,7 @@ else
     git worktree add -q --detach "$WT"
     git -C "$WT" checkout -q --orphan gh-pages
 fi
-git -C "$WT" rm -rq --ignore-unmatch . >/dev/null
+git -C "$WT" rm -rfq --ignore-unmatch . >/dev/null
 cp repo/* "$WT"/
 touch "$WT/.nojekyll"
 cat > "$WT/index.html" <<'EOF'
