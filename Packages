@@ -15,7 +15,7 @@ Description: Output level limiter for PulseAudio / PipeWire
  Features: draggable limit, per-channel or master limiting, a separate limit
  for every output device, tray icon, start at login.
 Filename: ./soundlock_1.0.0_all.deb
-Size: 19746
-MD5sum: faaafe0519438e5d87ede43fe9975104
-SHA1: 0cc23f9d36758a2cbfd2ba03a10519c1de3de39e
-SHA256: 4cc684c19d9f0608c993aac7804db1ac9877a904fdf66f73964acc2fa8ef26eb
+Size: 19708
+MD5sum: 350aaa98f8e4148145a6181088b7aad8
+SHA1: ac347a31d5ff907ec66dd4c275fcc82662377da0
+SHA256: 1a2804b4caf6eee49ca93368613af2e077018a0c52819fbcb79b38955e7b898b
