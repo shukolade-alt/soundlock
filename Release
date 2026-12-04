@@ -1,0 +1,13 @@
+Origin: SoundLock
+Label: SoundLock
+Architectures: all
+Date: Fri, 04 Dec 2026 16:37:22 GMT
+MD5Sum:
+ 7916e0e764ccc874b78f69e0dc3aa104      915 Packages
+ 345cf4e80826a0929fa931d6ec38d142      616 Packages.gz
+SHA1:
+ 3d9771b720853d6219b0f7c66aea577b7e1ccde7      915 Packages
+ c5e3220f1099ca60b1f278093b20b76fb7788eef      616 Packages.gz
+SHA256:
+ 229be6fdef4a2f1fd098c6357ec02b48d5bb203848e7e1d2c771796df4fa6c0c      915 Packages
+ 44aeffe503b78a90086c3e95417283ce3bee69675cc11c1078fd71f0b1af1488      616 Packages.gz
