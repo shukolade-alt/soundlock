@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=SoundLock
+GenericName=Volume Limiter
+Comment=Keep loud scenes from getting too loud by capping the output level
+Exec=soundlock
+Icon=soundlock
+Terminal=false
+Categories=AudioVideo;Audio;Utility;
+Keywords=volume;limiter;loudness;sound;audio;neighbour;
+StartupNotify=false

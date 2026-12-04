@@ -1,0 +1,12 @@
+#!/usr/bin/python3
+import os
+import sys
+
+# when run from a source checkout, use the bundled package
+_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src")
+if os.path.isdir(os.path.join(_src, "soundlock")):
+    sys.path.insert(0, os.path.normpath(_src))
+
+from soundlock.app import main  # noqa: E402
+
+main()
